@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      font-family: -apple-system, sans-serif;
+      width: 520px;
+      margin: 0;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #ccc;
+      margin-bottom: 12px;
+    }
+    .tab {
+      padding: 8px 14px;
+      cursor: pointer;
+      color: #666;
+    }
+    .tab.active {
+      border-bottom: 2px solid #333;
+      color: #000;
+      margin-bottom: -1px;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    label {
+      display: block;
+      margin: 8px 0 4px;
+      color: #555;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 6px;
+      box-sizing: border-box;
+      font-family: inherit;
+      font-size: 13px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 240px;
+    }
+    button {
+      padding: 6px 14px;
+      cursor: pointer;
+      margin-top: 10px;
+      margin-right: 6px;
+      border: 1px solid #ccc;
+      background: #f5f5f5;
+      border-radius: 3px;
+    }
+    button:hover { background: #eee; }
+    .info {
+      font-size: 12px;
+      color: #666;
+      margin: 6px 0;
+    }
+    .msg {
+      padding: 6px 8px;
+      margin: 8px 0;
+      border-radius: 3px;
+    }
+    .msg.error { background: #fee; color: #900; }
+    .msg.success { background: #efe; color: #060; }
+    .msg.loading { background: #eef; color: #336; }
+    .history-item {
+      padding: 6px 8px;
+      cursor: pointer;
+      border-bottom: 1px solid #eee;
+    }
+    .history-item:hover { background: #f5f5f5; }
+    .hidden { display: none; }
+    a { color: #06c; }
+  </style>
+</head>
+<body>
+  <div class="tabs">
+    <div class="tab active" data-panel="save">保存</div>
+    <div class="tab" data-panel="history">历史</div>
+    <div class="tab" data-panel="settings">设置</div>
+  </div>
+
+  <div id="save" class="panel active">
+    <div id="saveMsg"></div>
+    <div id="todayInfo" class="info hidden"></div>
+    <label>链接</label>
+    <input type="text" id="url">
+    <div id="titleField">
+      <label>今日标题（可选）</label>
+      <input type="text" id="title" placeholder="留空则文件名为日期">
+    </div>
+    <label>内容</label>
+    <textarea id="content"></textarea>
+    <button id="saveBtn">保存</button>
+  </div>
+
+  <div id="history" class="panel">
+    <div id="historyMsg"></div>
+    <div id="historyList"></div>
+    <div class="info"><a id="repoLink" href="#" target="_blank">查看全部 →</a></div>
+  </div>
+
+  <div id="settings" class="panel">
+    <div id="settingsMsg"></div>
+    <label>GitHub Token</label>
+    <input type="password" id="token">
+    <label>仓库所有者</label>
+    <input type="text" id="owner">
+    <label>仓库名</label>
+    <input type="text" id="repo">
+    <label>分支</label>
+    <input type="text" id="branch" value="main">
+    <button id="saveSettingsBtn">保存设置</button>
+    <button id="testBtn">测试连接</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

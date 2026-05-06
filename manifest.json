@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Notes",
+  "version": "1.0",
+  "description": "保存网页和笔记到 GitHub",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://api.github.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
